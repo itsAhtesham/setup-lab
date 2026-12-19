@@ -1,0 +1,34 @@
+{
+  "name": "setup-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "npm run check && esbuild src/agent/main.ts --bundle --platform=node --target=node18 --outfile=dist/agent.cjs && esbuild src/web/main.tsx --bundle --outdir=dist/web --minify && tsc -p tsconfig.server.json",
+    "start": "node --env-file-if-exists=.env dist/server/main.js",
+    "dev": "npm run build && npm start",
+    "test": "tsx --test test/*.test.ts",
+    "smoke": "npm run build && tsx test/smoke.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "express": "^5.3.0",
+    "openai": "^6.49.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "semver": "^7.8.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/semver": "^7.8.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}
